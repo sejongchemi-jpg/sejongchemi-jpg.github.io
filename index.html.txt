@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>세종대학교 화학과 제38대 학생회 케미 — 27학번 합격 인증</title>
+  <!-- Pretendard 웹폰트 -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Apple SD Gothic Neo', 'Noto Sans KR', 'sans-serif'],
+          },
+          colors: {
+            ivory: '#FFFBF7',
+            cardborder: '#F3E5D8',
+            peach: {
+              50: '#FFF2E7',
+              100: '#FFE5CF',
+              400: '#FF9A52',
+              500: '#F28236',
+              600: '#D96B22',
+            },
+            sejong: {
+              DEFAULT: '#C30E2E',
+              50: '#FDF0F2',
+            },
+            ink: {
+              900: '#2A211C',
+              700: '#4F433D',
+              500: '#7C6E66',
+              400: '#A3958D',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FFFBF7;
+      background-image:
+        radial-gradient(circle at 10% 6%, rgba(255, 154, 82, 0.13) 0%, transparent 42%),
+        radial-gradient(circle at 90% 88%, rgba(255, 229, 207, 0.36) 0%, transparent 45%);
+      color: #2A211C;
+      font-family: 'Pretendard', system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* 메인 연주황 버튼 */
+    .btn-primary {
+      background-color: #FF9A52;
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px -6px rgba(242, 130, 54, 0.45);
+      transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: #F28236;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px -6px rgba(242, 130, 54, 0.52);
+    }
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0);
+    }
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* 단계 전환 애니메이션 */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .step-enter {
+      animation: fadeSlideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 캔버스 모바일 터치 스크롤 방지 */
+    .mask-canvas {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: crosshair;
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 0.75rem;
+    }
+
+    /* 체크박스 색상 */
+    .custom-check {
+      accent-color: #FF9A52;
+    }
+
+    /* 티켓 점선 구분선 */
+    .ticket-dashed {
+      border-top: 1.5px dashed #F3E5D8;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-start px-4 py-5 sm:py-8">
+
+  <!-- 카카오톡 인앱 브라우저 자동 감지 배너 -->
+  <div id="kakaoBanner" class="hidden w-full max-w-[480px] mb-3 rounded-2xl bg-peach-50 border border-cardborder px-4 py-3 text-xs text-ink-900 shadow-xs flex items-start justify-between gap-3">
+    <div class="flex items-start gap-2.5 leading-relaxed">
+      <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-peach-400 text-white font-bold text-[11px]">!</span>
+      <p>
+        <strong class="font-semibold">카카오톡 내부 브라우저에서는 사진 선택이 제한될 수 있습니다.</strong><br />
+        우측 하단 <strong class="font-semibold">⋮ 메뉴에서 다른 브라우저로 열어 주시기 바랍니다.</strong>
+      </p>
+    </div>
+    <button type="button" id="closeKakaoBanner" aria-label="안내 닫기" class="text-ink-400 hover:text-ink-900 p-1 -mr-1">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <!-- 시험 모드 배지 (CONFIG.TEST_MODE === true 일 때 표시) -->
+  <div id="testModeBadge" class="hidden w-full max-w-[480px] mb-3 flex justify-center">
+    <span class="inline-flex items-center gap-1.5 rounded-full bg-peach-50 border border-peach-400/40 px-3.5 py-1.5 text-xs font-semibold text-peach-600 shadow-xs text-center">
+      <span class="h-2 w-2 shrink-0 rounded-full bg-peach-400 animate-pulse"></span>
+      현재 시험 모드로 동작 중입니다. 제출하여도 실제 서버로 전송되지 않습니다.
+    </span>
+  </div>
+
+  <!-- 메인 앱 카드 컨테이너 (max-width 480px) -->
+  <main class="w-full max-w-[480px] bg-white rounded-3xl shadow-[0_14px_38px_-14px_rgba(42,33,28,0.10)] border border-cardborder overflow-hidden">
+    <!-- 세종대 크림슨 상단 포인트 라인 -->
+    <div class="h-1 w-full bg-sejong"></div>
+
+    <!-- 단계 진행 바 (Step 1~4에서만 표시) -->
+    <div id="progressWrap" class="hidden px-5 sm:px-6 pt-4 pb-1 bg-white">
+      <div class="flex items-center justify-between text-xs font-medium text-ink-500 mb-2">
+        <span id="progressLabel">1단계 · 기본 정보 입력</span>
+        <span id="progressCount" class="text-peach-600 font-bold">1 / 4</span>
+      </div>
+      <div class="w-full h-1.5 rounded-full bg-peach-50 overflow-hidden">
+        <div id="progressBar" class="h-full rounded-full bg-peach-400 transition-all duration-300" style="width: 25%"></div>
+      </div>
+    </div>
+
+    <!-- 단계별 콘텐츠 영역 -->
+    <div class="p-5 sm:p-6">
+
+      <!-- =========================================================
+           STEP 0: 인트로 (Welcome Gate)
+      ========================================================= -->
+      <section id="step-0" class="step-section step-enter">
+        <div class="text-center pt-2 pb-5">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-sejong-50 border border-sejong/15 px-3 py-1 text-[11px] font-bold text-sejong tracking-tight mb-3.5">
+            <span class="h-1.5 w-1.5 rounded-full bg-sejong"></span>
+            세종대학교 화학과 · 제38대 학생회 케미
+          </span>
+          <h1 class="text-2xl font-extrabold text-ink-900 tracking-tight leading-snug">
+            27학번 합격을 진심으로 축하합니다
+          </h1>
+          <p class="mt-2.5 text-[13px] text-ink-500 leading-relaxed">
+            아래 절차에 따라 본인 확인을 완료하시면<br />학생회 확인 후 신입생 채팅방으로 초대해 드리겠습니다.
+          </p>
+        </div>
+
+        <!-- 핵심 안내 3가지 -->
+        <div class="rounded-2xl bg-ivory border border-cardborder p-4 space-y-3">
+          <p class="text-xs font-bold text-ink-900 flex items-center gap-1.5">
+            <span class="h-1.5 w-1.5 rounded-full bg-peach-400"></span>
+            인증 진행 전 안내 사항
+          </p>
+          <ul class="space-y-3 text-[13px] text-ink-900 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-peach-50 border border-peach-400/30 text-peach-600 text-[11px] font-bold mt-0.5">1</span>
+              <span>원본 사진은 기기 외부로 전송되지 않으며, 가려진 화면만 안전하게 제출됩니다.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-peach-50 border border-peach-400/30 text-peach-600 text-[11px] font-bold mt-0.5">2</span>
+              <span>확인 후 채팅방으로 초대하며, 확인 및 초대까지 <strong class="font-bold">1~2일 정도 소요</strong>될 수 있습니다.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-peach-50 border border-peach-400/30 text-peach-600 text-[11px] font-bold mt-0.5">3</span>
+              <span>본인 확인 및 초대 완료 후 제출된 사진은 <strong class="text-sejong font-bold">즉시 완전 삭제</strong>됩니다.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 단일 메인 CTA 버튼 -->
+        <div class="mt-5">
+          <button type="button" id="startBtn" class="btn-primary w-full rounded-2xl py-4 text-[15px] font-bold">
+            합격 인증 시작하기
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           STEP 1: 기본 정보 & 개인정보 동의
+      ========================================================= -->
+      <section id="step-1" class="step-section hidden">
+        <div class="mb-5">
+          <h2 class="text-lg font-extrabold text-ink-900">기본 정보를 입력해 주십시오</h2>
+          <p class="text-xs text-ink-500 mt-1">입력하신 정보는 본인 확인 및 신입생 채팅방 초대에만 사용됩니다.</p>
+        </div>
+
+        <div class="space-y-4">
+          <!-- 이름 -->
+          <div>
+            <label for="inputName" class="block text-xs font-bold text-ink-900 mb-1.5">이름 <span class="text-sejong">*</span></label>
+            <input type="text" id="inputName" placeholder="홍길동" autocomplete="name"
+              class="w-full rounded-xl border border-cardborder bg-ivory px-3.5 py-3 text-sm text-ink-900 placeholder:text-ink-400 focus:bg-white focus:border-peach-400 focus:outline-none focus:ring-2 focus:ring-peach-400/20 transition" />
+            <p id="errName" class="hidden mt-1.5 text-xs text-sejong font-medium"></p>
+          </div>
+
+          <!-- 연락처 -->
+          <div>
+            <label for="inputPhone" class="block text-xs font-bold text-ink-900 mb-1.5">연락처 <span class="text-sejong">*</span></label>
+            <input type="tel" id="inputPhone" placeholder="010-0000-0000" maxlength="13" inputmode="numeric" autocomplete="tel"
+              class="w-full rounded-xl border border-cardborder bg-ivory px-3.5 py-3 text-sm text-ink-900 placeholder:text-ink-400 focus:bg-white focus:border-peach-400 focus:outline-none focus:ring-2 focus:ring-peach-400/20 transition" />
+            <p id="errPhone" class="hidden mt-1.5 text-xs text-sejong font-medium"></p>
+          </div>
+
+          <!-- 개인정보 수집 및 이용 동의 -->
+          <div class="pt-1">
+            <div class="rounded-2xl border border-cardborder bg-ivory p-4 space-y-3">
+              <div class="text-xs text-ink-700 space-y-1.5 leading-relaxed pb-3 border-b border-cardborder">
+                <p><strong class="text-ink-900">· 수집 목적:</strong> 27학번 합격자 본인 확인 및 신입생 채팅방 초대</p>
+                <p><strong class="text-ink-900">· 수집 항목:</strong> 이름, 연락처, 민감 정보가 가려진 합격통지서 및 신분증 사진</p>
+                <p><strong class="text-ink-900">· 보관 기간:</strong> 확인 및 초대 완료 후 <strong class="text-sejong">즉시 파기</strong></p>
+              </div>
+
+              <button type="button" id="togglePrivacyDetail" class="text-xs font-semibold text-peach-600 hover:underline flex items-center gap-1">
+                <span>[전문 보기]</span>
+                <svg id="privacyArrow" class="w-3.5 h-3.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+
+              <div id="privacyDetailBox" class="hidden rounded-xl bg-white border border-cardborder p-3 text-[11px] text-ink-500 space-y-1.5 leading-relaxed">
+                <p>· 제출된 정보는 세종대학교 화학과 제38대 학생회 케미 공용 구글 계정에 비공개로 안전하게 보관되며, 인증 담당자 외에는 열람할 수 없습니다.</p>
+                <p>· 본인 확인 및 신입생 채팅방 초대가 완료되면 드라이브 휴지통까지 즉시 영구 삭제됩니다.</p>
+                <p>· 귀하는 개인정보 수집 및 이용에 대한 동의를 거부할 권리가 있습니다. 다만 동의를 거부할 경우 합격자 확인 및 채팅방 초대가 제한될 수 있습니다.</p>
+              </div>
+
+              <label class="flex items-start gap-2.5 cursor-pointer select-none pt-1">
+                <input type="checkbox" id="privacyCheck" class="custom-check mt-0.5 h-4 w-4 rounded border-cardborder" />
+                <span class="text-xs font-bold text-ink-900 leading-snug">
+                  개인정보 수집 및 이용에 동의합니다. <span class="text-sejong">(필수)</span>
+                </span>
+              </label>
+            </div>
+            <p id="errPrivacy" class="hidden mt-1.5 text-xs text-sejong font-medium"></p>
+          </div>
+        </div>
+
+        <!-- 하단 버튼 -->
+        <div class="mt-6 flex gap-2.5">
+          <button type="button" data-prev="0" class="w-1/3 rounded-2xl border border-cardborder bg-white py-3.5 text-sm font-semibold text-ink-500 hover:bg-ivory transition">이전</button>
+          <button type="button" id="step1NextBtn" class="btn-primary w-2/3 rounded-2xl py-3.5 text-sm font-bold">다음 단계</button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           STEP 2: 합격통지서 올리기
+      ========================================================= -->
+      <section id="step-2" class="step-section hidden">
+        <div class="mb-4">
+          <h2 class="text-lg font-extrabold text-ink-900">합격통지서 올리기</h2>
+          <div class="mt-2 rounded-xl bg-peach-50 border border-cardborder p-3 text-xs text-ink-700 leading-relaxed">
+            이름과 학과명만 보이도록 <strong class="text-sejong font-bold">수험번호</strong>를 가려 주십시오. PDF 파일인 경우 화면을 캡처하여 올려 주시기 바랍니다.
+          </div>
+        </div>
+
+        <!-- 파일 업로드 드롭존 -->
+        <div id="accUploadArea">
+          <label for="accFileInput" class="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-cardborder bg-ivory hover:bg-peach-50 hover:border-peach-400 px-4 py-10 cursor-pointer transition text-center">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white border border-cardborder text-peach-400 mb-3 shadow-xs">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </div>
+            <span class="text-sm font-bold text-ink-900">합격통지서 사진 선택</span>
+            <span class="text-[11px] text-ink-500 mt-1">JPG, PNG, WEBP 형식 지원</span>
+          </label>
+          <input type="file" id="accFileInput" accept="image/jpeg,image/png,image/webp" class="hidden" />
+        </div>
+
+        <!-- 캔버스 마스킹 스튜디오 -->
+        <div id="accStudioArea" class="hidden space-y-3">
+          <div class="rounded-2xl bg-peach-50 border border-cardborder p-2.5">
+            <div class="flex items-center justify-between px-1 pb-2 text-[11px] text-ink-500">
+              <span class="font-semibold text-peach-600">드래그하여 검은 박스로 가려 주십시오.</span>
+              <span id="accBoxCount" class="font-semibold text-ink-700">가림 영역 0개</span>
+            </div>
+            <div class="rounded-xl overflow-hidden bg-white border border-cardborder">
+              <canvas id="accCanvas" class="mask-canvas"></canvas>
+            </div>
+          </div>
+
+          <!-- 툴바 -->
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" id="accUndoBtn" class="rounded-xl border border-cardborder bg-white hover:bg-ivory py-2.5 text-xs font-semibold text-ink-900 transition">되돌리기</button>
+            <button type="button" id="accClearBtn" class="rounded-xl border border-cardborder bg-white hover:bg-ivory py-2.5 text-xs font-semibold text-ink-900 transition">전체 초기화</button>
+            <button type="button" id="accReselectBtn" class="rounded-xl border border-cardborder bg-peach-50 hover:bg-peach-100 py-2.5 text-xs font-semibold text-peach-600 transition">사진 다시 선택</button>
+          </div>
+
+          <!-- 0개 마스킹 시 안전 확인 체크박스 -->
+          <div id="accAlreadyMaskedWrap" class="rounded-xl bg-ivory border border-cardborder px-3.5 py-3">
+            <label class="flex items-center gap-2.5 cursor-pointer select-none">
+              <input type="checkbox" id="accAlreadyMasked" class="custom-check h-4 w-4 rounded border-cardborder" />
+              <span class="text-xs font-semibold text-ink-900">이미 수험번호가 가려진 사진을 선택하였습니다.</span>
+            </label>
+          </div>
+        </div>
+
+        <p id="errAcc" class="hidden mt-2.5 text-xs text-sejong font-medium"></p>
+
+        <!-- 하단 버튼 -->
+        <div class="mt-6 flex gap-2.5">
+          <button type="button" data-prev="1" class="w-1/3 rounded-2xl border border-cardborder bg-white py-3.5 text-sm font-semibold text-ink-500 hover:bg-ivory transition">이전</button>
+          <button type="button" id="step2NextBtn" class="btn-primary w-2/3 rounded-2xl py-3.5 text-sm font-bold">다음 단계</button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           STEP 3: 신분증 올리기
+      ========================================================= -->
+      <section id="step-3" class="step-section hidden">
+        <div class="mb-4">
+          <h2 class="text-lg font-extrabold text-ink-900">신분증 올리기</h2>
+          <p class="mt-1.5 text-xs text-ink-500 leading-relaxed">
+            이름과 생년월일(주민등록번호 앞 6자리)만 남기고 <strong class="text-sejong font-bold">주민등록번호 뒷자리와 주소</strong>를 가려 주십시오.
+          </p>
+        </div>
+
+        <!-- 신분증 예시 카드 (CSS 도식) -->
+        <div class="mb-4 rounded-2xl bg-ivory border border-cardborder p-3.5">
+          <p class="text-[11px] font-bold text-ink-700 mb-2">신분증 제출 예시</p>
+          <div class="rounded-xl bg-white border border-cardborder p-3 flex items-center gap-3.5 shadow-xs">
+            <!-- 좌측: 중립 실루엣 아이콘 -->
+            <div class="w-14 h-16 shrink-0 rounded-lg bg-ivory border border-cardborder flex items-center justify-center text-ink-400">
+              <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.866 0-7 2.239-7 5v1h14v-1c0-2.761-3.134-5-7-5z"/>
+              </svg>
+            </div>
+            <!-- 우측: 텍스트 및 가림 박스 -->
+            <div class="flex-1 space-y-1.5 text-[11px]">
+              <div class="flex items-center gap-1.5">
+                <span class="text-ink-400 font-medium">이름:</span>
+                <span class="font-bold text-ink-900">홍길동</span>
+              </div>
+              <div class="flex items-center gap-1 flex-wrap">
+                <span class="text-ink-400 font-medium">주민등록번호:</span>
+                <span class="font-bold text-ink-900">080101</span>
+                <span class="text-ink-400">-</span>
+                <span class="inline-block rounded bg-[#111111] text-white px-2 py-0.5 text-[10px] font-semibold">가림</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-ink-400 font-medium shrink-0">주소:</span>
+                <span class="inline-block flex-1 rounded bg-[#111111] text-white px-2 py-0.5 text-[10px] font-semibold text-center">가림</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 파일 업로드 드롭존 -->
+        <div id="idUploadArea">
+          <label for="idFileInput" class="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-cardborder bg-ivory hover:bg-peach-50 hover:border-peach-400 px-4 py-9 cursor-pointer transition text-center">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white border border-cardborder text-peach-400 mb-3 shadow-xs">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"/></svg>
+            </div>
+            <span class="text-sm font-bold text-ink-900">신분증 사진 선택</span>
+            <span class="text-[11px] text-ink-500 mt-1">주민등록증 · 운전면허증 · 여권 · 학생증</span>
+          </label>
+          <input type="file" id="idFileInput" accept="image/jpeg,image/png,image/webp" class="hidden" />
+        </div>
+
+        <!-- 캔버스 마스킹 스튜디오 -->
+        <div id="idStudioArea" class="hidden space-y-3">
+          <div class="rounded-2xl bg-peach-50 border border-cardborder p-2.5">
+            <div class="flex items-center justify-between px-1 pb-2 text-[11px] text-ink-500">
+              <span class="font-semibold text-peach-600">드래그하여 검은 박스로 가려 주십시오.</span>
+              <span id="idBoxCount" class="font-semibold text-ink-700">가림 영역 0개</span>
+            </div>
+            <div class="rounded-xl overflow-hidden bg-white border border-cardborder">
+              <canvas id="idCanvas" class="mask-canvas"></canvas>
+            </div>
+          </div>
+
+          <!-- 툴바 -->
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" id="idUndoBtn" class="rounded-xl border border-cardborder bg-white hover:bg-ivory py-2.5 text-xs font-semibold text-ink-900 transition">되돌리기</button>
+            <button type="button" id="idClearBtn" class="rounded-xl border border-cardborder bg-white hover:bg-ivory py-2.5 text-xs font-semibold text-ink-900 transition">전체 초기화</button>
+            <button type="button" id="idReselectBtn" class="rounded-xl border border-cardborder bg-peach-50 hover:bg-peach-100 py-2.5 text-xs font-semibold text-peach-600 transition">사진 다시 선택</button>
+          </div>
+
+          <!-- 0개 마스킹 시 안전 확인 체크박스 -->
+          <div id="idAlreadyMaskedWrap" class="rounded-xl bg-ivory border border-cardborder px-3.5 py-3">
+            <label class="flex items-center gap-2.5 cursor-pointer select-none">
+              <input type="checkbox" id="idAlreadyMasked" class="custom-check h-4 w-4 rounded border-cardborder" />
+              <span class="text-xs font-semibold text-ink-900">이미 뒷자리와 주소가 가려진 사진을 선택하였습니다.</span>
+            </label>
+          </div>
+        </div>
+
+        <p id="errId" class="hidden mt-2.5 text-xs text-sejong font-medium"></p>
+
+        <!-- 하단 버튼 -->
+        <div class="mt-6 flex gap-2.5">
+          <button type="button" data-prev="2" class="w-1/3 rounded-2xl border border-cardborder bg-white py-3.5 text-sm font-semibold text-ink-500 hover:bg-ivory transition">이전</button>
+          <button type="button" id="step3NextBtn" class="btn-primary w-2/3 rounded-2xl py-3.5 text-sm font-bold">최종 확인</button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           STEP 4: 최종 확인 및 제출
+      ========================================================= -->
+      <section id="step-4" class="step-section hidden">
+        <div class="mb-4">
+          <h2 class="text-lg font-extrabold text-ink-900">최종 확인 및 제출</h2>
+          <p class="text-xs text-ink-500 mt-1">사진을 클릭하면 크게 확대하여 확인하실 수 있습니다.</p>
+        </div>
+
+        <!-- 입력 정보 요약 -->
+        <div class="rounded-2xl bg-ivory border border-cardborder p-4 mb-4">
+          <div class="grid grid-cols-2 gap-y-2 text-xs">
+            <span class="text-ink-500">이름</span>
+            <span id="reviewName" class="font-bold text-ink-900 text-right">-</span>
+            <span class="text-ink-500">연락처</span>
+            <span id="reviewPhone" class="font-bold text-ink-900 text-right">-</span>
+          </div>
+        </div>
+
+        <!-- 가려진 최종 이미지 미리보기 2장 (클릭 시 라이트박스 확대) -->
+        <div class="grid grid-cols-2 gap-3 mb-4">
+          <button type="button" id="previewAccBtn" class="group text-left rounded-2xl border border-cardborder bg-ivory p-2 hover:border-peach-400 transition">
+            <div class="flex items-center justify-between px-1 mb-1.5">
+              <span class="text-[11px] font-bold text-ink-900">합격통지서</span>
+              <span class="text-[10px] font-semibold text-peach-600">확대</span>
+            </div>
+            <div class="aspect-[4/5] rounded-xl overflow-hidden bg-white border border-cardborder flex items-center justify-center">
+              <img id="reviewAccImg" alt="합격통지서 미리보기" class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform" />
+            </div>
+          </button>
+
+          <button type="button" id="previewIdBtn" class="group text-left rounded-2xl border border-cardborder bg-ivory p-2 hover:border-peach-400 transition">
+            <div class="flex items-center justify-between px-1 mb-1.5">
+              <span class="text-[11px] font-bold text-ink-900">신분증</span>
+              <span class="text-[10px] font-semibold text-peach-600">확대</span>
+            </div>
+            <div class="aspect-[4/5] rounded-xl overflow-hidden bg-white border border-cardborder flex items-center justify-center">
+              <img id="reviewIdImg" alt="신분증 미리보기" class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform" />
+            </div>
+          </button>
+        </div>
+
+        <!-- 최종 안전 확인 체크박스 -->
+        <div class="rounded-2xl bg-peach-50 border border-cardborder p-3.5 space-y-2.5">
+          <label class="flex items-start gap-2.5 cursor-pointer select-none">
+            <input type="checkbox" id="finalSafetyCheck" class="custom-check mt-0.5 h-4 w-4 rounded border-cardborder" />
+            <span class="text-xs font-bold text-ink-900 leading-relaxed">
+              수험번호, 주민등록번호 뒷자리, 주소가 모두 가려졌음을 확인하였습니다.
+            </span>
+          </label>
+          <p class="text-[11px] text-ink-700 leading-relaxed pt-2 border-t border-cardborder">
+            ※ 확인 후 채팅방으로 초대하며, <strong class="text-ink-900">1~2일 정도 소요</strong>될 수 있습니다.
+          </p>
+        </div>
+        <p id="errSubmit" class="hidden mt-2 text-xs text-sejong font-medium"></p>
+
+        <!-- 하단 버튼 -->
+        <div class="mt-5 flex gap-2.5">
+          <button type="button" data-prev="3" id="step4PrevBtn" class="w-1/3 rounded-2xl border border-cardborder bg-white py-3.5 text-sm font-semibold text-ink-500 hover:bg-ivory transition">이전</button>
+          <button type="button" id="submitBtn" class="btn-primary w-2/3 rounded-2xl py-3.5 text-sm font-bold flex items-center justify-center gap-2">
+            <span id="submitBtnText">인증 제출하기</span>
+            <svg id="submitSpinner" class="hidden animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           STEP 5: 완료 화면 (27학번 화학과 인증 접수증)
+      ========================================================= -->
+      <section id="step-5" class="step-section hidden">
+        <div class="text-center pt-1 pb-4">
+          <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-peach-50 border border-peach-400/40 text-peach-500">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <h2 class="text-xl font-extrabold text-ink-900">접수가 완료되었습니다</h2>
+        </div>
+
+        <!-- 27학번 화학과 인증 접수증(Lab Pass) 디지털 카드 -->
+        <div class="rounded-2xl bg-ivory border border-cardborder overflow-hidden shadow-xs">
+          <div class="bg-gradient-to-r from-peach-400 via-peach-500 to-sejong px-4 py-3 flex items-center justify-between text-white">
+            <span class="text-xs font-extrabold tracking-wide">27학번 화학과 인증 접수증 · LAB PASS</span>
+          </div>
+          <div class="p-4 space-y-2.5 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="text-ink-500">접수 번호</span>
+              <span id="receiptCode" class="font-extrabold text-sejong tracking-wide">CHEM27-0000</span>
+            </div>
+            <div class="ticket-dashed pt-2.5 flex items-center justify-between">
+              <span class="text-ink-500">이름</span>
+              <span id="receiptName" class="font-bold text-ink-900">-</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-ink-500">접수 일시</span>
+              <span id="receiptTime" class="font-medium text-ink-700">-</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-ink-500">상태</span>
+              <span class="font-bold text-peach-600">접수 완료</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 다음 단계 안내 -->
+        <div class="mt-4 rounded-2xl bg-peach-50 border border-cardborder p-4 text-xs text-ink-900 leading-relaxed space-y-2">
+          <p>
+            접수가 정상적으로 완료되었습니다. 확인 후 <strong class="font-bold text-peach-600">채팅방으로 초대해 드리겠습니다.</strong>
+          </p>
+          <p class="text-ink-700">
+            확인 및 초대까지 <strong class="font-bold text-ink-900">1~2일 정도 소요</strong>될 수 있습니다.
+          </p>
+          <p id="testModeCompleteNote" class="hidden text-[11px] font-semibold text-sejong pt-1 border-t border-cardborder">
+            ※ 현재 시험 모드로 제출되어 실제 서버로 전송되지 않았습니다.
+          </p>
+        </div>
+
+        <button type="button" id="resetAllBtn" class="mt-5 w-full rounded-2xl border border-cardborder bg-white hover:bg-ivory py-3.5 text-sm font-bold text-ink-900 transition">
+          처음으로 돌아가기
+        </button>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- =========================================================
+       하단 고정 문의 섹션 (인스타그램 + 학생회장 연락처)
+  ========================================================= -->
+  <footer class="mt-5 w-full max-w-[480px]">
+    <div class="rounded-3xl bg-white border border-cardborder p-5 shadow-[0_8px_24px_-12px_rgba(42,33,28,0.08)]">
+      <h2 class="text-xs font-extrabold text-ink-900 tracking-tight mb-3 flex items-center gap-1.5">
+        <span class="h-1.5 w-1.5 rounded-full bg-peach-400"></span>
+        문의
+      </h2>
+
+      <div class="space-y-2.5 text-xs">
+        <!-- 인스타그램 -->
+        <a href="https://www.instagram.com/sejong_chemistry?fqnt=MXJ5ODlmNGkyZjN1cA==" target="_blank" rel="noopener noreferrer"
+          class="flex items-center justify-between rounded-2xl bg-ivory border border-cardborder px-3.5 py-3 hover:bg-peach-50 hover:border-peach-400/50 transition">
+          <div class="flex items-center gap-2.5">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white border border-cardborder text-peach-500">
+              <!-- Instagram SVG -->
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </span>
+            <div>
+              <p class="text-[11px] text-ink-500">인스타그램</p>
+              <p class="font-bold text-ink-900">@sejong_chemistry</p>
+            </div>
+          </div>
+          <span class="text-[11px] font-semibold text-peach-600">바로가기 →</span>
+        </a>
+
+        <!-- 학생회장 임경민 -->
+        <a href="tel:01093170754" class="flex items-center justify-between gap-2 rounded-2xl bg-ivory border border-cardborder px-3.5 py-3 hover:bg-peach-50 hover:border-peach-400/50 transition">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white border border-cardborder text-sejong">
+              <!-- Phone SVG -->
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+              </svg>
+            </span>
+            <div class="min-w-0">
+              <p class="text-[11px] text-ink-500">학생회장 임경민</p>
+              <p class="font-bold text-ink-900">010-9317-0754</p>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <p class="mt-4 text-center text-[11px] text-ink-400">
+      세종대학교 화학과 제38대 학생회 케미 · 27학번 합격 인증
+    </p>
+  </footer>
+
+  <!-- =========================================================
+       라이트박스 모달 (Step 4 이미지 확대 확인용)
+  ========================================================= -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink-900/70 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="w-full max-w-[460px] rounded-3xl bg-white border border-cardborder overflow-hidden shadow-2xl step-enter">
+      <div class="flex items-center justify-between px-4 py-3.5 border-b border-cardborder">
+        <h3 id="lightboxTitle" class="text-sm font-bold text-ink-900">이미지 확대 확인</h3>
+        <button type="button" id="closeLightboxBtn" aria-label="닫기" class="rounded-xl p-1.5 text-ink-400 hover:bg-peach-50 hover:text-ink-900 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-3 bg-ivory max-h-[75vh] overflow-auto flex items-center justify-center">
+        <img id="lightboxImg" alt="확대 미리보기" class="max-w-full max-h-[68vh] rounded-xl object-contain" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * [배포 설정]
+     * - TEST_MODE: 실제 운영 시 false로 변경하십시오.
+     * - GAS_URL: https://script.google.com/macros/s/AKfycbzWcm7rjg2CUVoFbUd6iAIl_rf_k1BRtiGNNFRh9SIHQ03GSOlORdMphn6U-btGkLBh/exec .
+     * =========================================================================
+     */
+    const CONFIG = {
+      TEST_MODE: false,
+      GAS_URL: 'https://script.google.com/macros/s/AKfycbzWcm7rjg2CUVoFbUd6iAIl_rf_k1BRtiGNNFRh9SIHQ03GSOlORdMphn6U-btGkLBh/exec'
+    };
+
+    const MAX_IMAGE_WIDTH = 1200;
+    const JPEG_QUALITY = 0.82;
+
+    // 전역 상태
+    const state = {
+      currentStep: 0,
+      name: '',
+      phone: '',
+      accDataUrl: '',
+      idDataUrl: ''
+    };
+
+    /**
+     * HTML5 Canvas 마스킹 스튜디오 클래스
+     * - PointerEvent + touch-action: none 으로 모바일/PC 드래그 지원
+     * - 최대 너비 1200px JPEG(0.82)로 압축 내보내기 (원본 미전송)
+     */
+    class MaskStudio {
+      constructor({
+        fileInputId,
+        uploadAreaId,
+        studioAreaId,
+        canvasId,
+        boxCountId,
+        undoBtnId,
+        clearBtnId,
+        reselectBtnId,
+        alreadyWrapId,
+        alreadyCheckId,
+        errId
+      }) {
+        this.fileInput = document.getElementById(fileInputId);
+        this.uploadArea = document.getElementById(uploadAreaId);
+        this.studioArea = document.getElementById(studioAreaId);
+        this.canvas = document.getElementById(canvasId);
+        this.ctx = this.canvas.getContext('2d');
+        this.boxCountEl = document.getElementById(boxCountId);
+        this.undoBtn = document.getElementById(undoBtnId);
+        this.clearBtn = document.getElementById(clearBtnId);
+        this.reselectBtn = document.getElementById(reselectBtnId);
+        this.alreadyWrap = document.getElementById(alreadyWrapId);
+        this.alreadyCheck = document.getElementById(alreadyCheckId);
+        this.errEl = document.getElementById(errId);
+
+        this.image = null;
+        this.boxes = [];
+        this.isDrawing = false;
+        this.startX = 0;
+        this.startY = 0;
+        this.currentBox = null;
+
+        this.bindEvents();
+      }
+
+      bindEvents() {
+        this.fileInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (file) this.loadFile(file);
+        });
+
+        this.undoBtn.addEventListener('click', () => {
+          if (this.boxes.length > 0) {
+            this.boxes.pop();
+            this.render();
+            this.updateUI();
+          }
+        });
+
+        this.clearBtn.addEventListener('click', () => {
+          this.boxes = [];
+          this.render();
+          this.updateUI();
+        });
+
+        this.reselectBtn.addEventListener('click', () => {
+          this.fileInput.value = '';
+          this.fileInput.click();
+        });
+
+        this.canvas.addEventListener('pointerdown', (e) => this.onPointerDown(e));
+        this.canvas.addEventListener('pointermove', (e) => this.onPointerMove(e));
+        this.canvas.addEventListener('pointerup', (e) => this.onPointerUp(e));
+        this.canvas.addEventListener('pointercancel', (e) => this.onPointerUp(e));
+      }
+
+      loadFile(file) {
+        this.hideError();
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            this.image = img;
+            this.boxes = [];
+            this.alreadyCheck.checked = false;
+
+            const scale = img.width > MAX_IMAGE_WIDTH ? MAX_IMAGE_WIDTH / img.width : 1;
+            this.canvas.width = Math.round(img.width * scale);
+            this.canvas.height = Math.round(img.height * scale);
+
+            this.uploadArea.classList.add('hidden');
+            this.studioArea.classList.remove('hidden');
+
+            this.render();
+            this.updateUI();
+          };
+          img.onerror = () => {
+            this.showError('이미지를 불러올 수 없습니다. JPG 또는 PNG 파일을 선택해 주시기 바랍니다.');
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      getCanvasCoords(e) {
+        const rect = this.canvas.getBoundingClientRect();
+        const scaleX = this.canvas.width / rect.width;
+        const scaleY = this.canvas.height / rect.height;
+        return {
+          x: (e.clientX - rect.left) * scaleX,
+          y: (e.clientY - rect.top) * scaleY
+        };
+      }
+
+      onPointerDown(e) {
+        if (!this.image) return;
+        e.preventDefault();
+        if (this.canvas.setPointerCapture) {
+          this.canvas.setPointerCapture(e.pointerId);
+        }
+        const pos = this.getCanvasCoords(e);
+        this.isDrawing = true;
+        this.startX = pos.x;
+        this.startY = pos.y;
+        this.currentBox = { x: pos.x, y: pos.y, w: 0, h: 0 };
+      }
+
+      onPointerMove(e) {
+        if (!this.isDrawing) return;
+        e.preventDefault();
+        const pos = this.getCanvasCoords(e);
+        this.currentBox = {
+          x: Math.min(this.startX, pos.x),
+          y: Math.min(this.startY, pos.y),
+          w: Math.abs(pos.x - this.startX),
+          h: Math.abs(pos.y - this.startY)
+        };
+        this.render();
+      }
+
+      onPointerUp() {
+        if (!this.isDrawing) return;
+        this.isDrawing = false;
+        if (this.currentBox && this.currentBox.w > 8 && this.currentBox.h > 8) {
+          this.boxes.push(this.currentBox);
+          this.hideError();
+        }
+        this.currentBox = null;
+        this.render();
+        this.updateUI();
+      }
+
+      render() {
+        if (!this.image) return;
+        const ctx = this.ctx;
+        ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        ctx.drawImage(this.image, 0, 0, this.canvas.width, this.canvas.height);
+
+        // 확정된 불투명 가림 박스
+        ctx.fillStyle = '#111111';
+        for (const b of this.boxes) {
+          ctx.fillRect(b.x, b.y, b.w, b.h);
+        }
+
+        // 드래그 중인 라이브 미리보기 박스
+        if (this.currentBox) {
+          ctx.fillStyle = '#111111';
+          ctx.fillRect(this.currentBox.x, this.currentBox.y, this.currentBox.w, this.currentBox.h);
+          ctx.save();
+          ctx.strokeStyle = '#FF9A52';
+          ctx.lineWidth = Math.max(3, this.canvas.width * 0.005);
+          ctx.setLineDash([10, 6]);
+          ctx.strokeRect(this.currentBox.x, this.currentBox.y, this.currentBox.w, this.currentBox.h);
+          ctx.restore();
+        }
+      }
+
+      updateUI() {
+        this.boxCountEl.textContent = `가림 영역 ${this.boxes.length}개`;
+        // 1개 이상 가렸으면 안전 체크박스 숨김, 0개이면 표시
+        if (this.boxes.length > 0) {
+          this.alreadyWrap.classList.add('hidden');
+        } else {
+          this.alreadyWrap.classList.remove('hidden');
+        }
+      }
+
+      validate() {
+        if (!this.image) {
+          this.showError('먼저 사진을 선택해 주시기 바랍니다.');
+          return false;
+        }
+        if (this.boxes.length === 0 && !this.alreadyCheck.checked) {
+          this.showError('민감 정보를 드래그하여 가리거나, 이미 가려진 사진 확인 항목에 체크해 주시기 바랍니다.');
+          return false;
+        }
+        this.hideError();
+        return true;
+      }
+
+      exportJPEG() {
+        this.currentBox = null;
+        this.render();
+        return this.canvas.toDataURL('image/jpeg', JPEG_QUALITY);
+      }
+
+      reset() {
+        this.image = null;
+        this.boxes = [];
+        this.currentBox = null;
+        this.fileInput.value = '';
+        this.alreadyCheck.checked = false;
+        this.studioArea.classList.add('hidden');
+        this.uploadArea.classList.remove('hidden');
+        this.hideError();
+      }
+
+      showError(msg) {
+        this.errEl.textContent = msg;
+        this.errEl.classList.remove('hidden');
+      }
+
+      hideError() {
+        this.errEl.textContent = '';
+        this.errEl.classList.add('hidden');
+      }
+    }
+
+    // 스튜디오 인스턴스
+    const accStudio = new MaskStudio({
+      fileInputId: 'accFileInput',
+      uploadAreaId: 'accUploadArea',
+      studioAreaId: 'accStudioArea',
+      canvasId: 'accCanvas',
+      boxCountId: 'accBoxCount',
+      undoBtnId: 'accUndoBtn',
+      clearBtnId: 'accClearBtn',
+      reselectBtnId: 'accReselectBtn',
+      alreadyWrapId: 'accAlreadyMaskedWrap',
+      alreadyCheckId: 'accAlreadyMasked',
+      errId: 'errAcc'
+    });
+
+    const idStudio = new MaskStudio({
+      fileInputId: 'idFileInput',
+      uploadAreaId: 'idUploadArea',
+      studioAreaId: 'idStudioArea',
+      canvasId: 'idCanvas',
+      boxCountId: 'idBoxCount',
+      undoBtnId: 'idUndoBtn',
+      clearBtnId: 'idClearBtn',
+      reselectBtnId: 'idReselectBtn',
+      alreadyWrapId: 'idAlreadyMaskedWrap',
+      alreadyCheckId: 'idAlreadyMasked',
+      errId: 'errId'
+    });
+
+    // 단계 메타 정보
+    const STEP_META = {
+      1: { label: '1단계 · 기본 정보 및 동의', pct: 25 },
+      2: { label: '2단계 · 합격통지서 올리기', pct: 50 },
+      3: { label: '3단계 · 신분증 올리기', pct: 75 },
+      4: { label: '4단계 · 최종 확인 및 제출', pct: 100 }
+    };
+
+    // 단계 전환 함수
+    function goToStep(stepNum) {
+      state.currentStep = stepNum;
+      document.querySelectorAll('.step-section').forEach((sec) => {
+        sec.classList.add('hidden');
+        sec.classList.remove('step-enter');
+      });
+
+      const target = document.getElementById(`step-${stepNum}`);
+      if (target) {
+        target.classList.remove('hidden');
+        void target.offsetWidth; // 리플로우로 애니메이션 재시작
+        target.classList.add('step-enter');
+      }
+
+      const progressWrap = document.getElementById('progressWrap');
+      if (STEP_META[stepNum]) {
+        progressWrap.classList.remove('hidden');
+        document.getElementById('progressLabel').textContent = STEP_META[stepNum].label;
+        document.getElementById('progressCount').textContent = `${stepNum} / 4`;
+        document.getElementById('progressBar').style.width = `${STEP_META[stepNum].pct}%`;
+      } else {
+        progressWrap.classList.add('hidden');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 전화번호 자동 하이픈 포맷 (010-0000-0000)
+    function formatPhoneNumber(value) {
+      const digits = value.replace(/\D/g, '').slice(0, 11);
+      if (digits.length < 4) return digits;
+      if (digits.length < 8) return `${digits.slice(0, 3)}-${digits.slice(3)}`;
+      return `${digits.slice(0, 3)}-${digits.slice(3, 7)}-${digits.slice(7)}`;
+    }
+
+    // 접수 번호 생성
+    function generateReceiptCode() {
+      const num = Math.floor(1000 + Math.random() * 9000);
+      return `CHEM27-${num}`;
+    }
+
+    // 현재 시각 포맷
+    function formatNow() {
+      const d = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    // 라이트박스 열기/닫기
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+
+    function openLightbox(src, title) {
+      if (!src) return;
+      lightboxImg.src = src;
+      lightboxTitle.textContent = title;
+      lightboxModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightboxModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // 초기화
+    function init() {
+      // 시험 모드 배지 표시
+      if (CONFIG.TEST_MODE) {
+        document.getElementById('testModeBadge').classList.remove('hidden');
+      }
+
+      // 카카오톡 인앱 브라우저 감지
+      if (/KAKAOTALK/i.test(navigator.userAgent)) {
+        document.getElementById('kakaoBanner').classList.remove('hidden');
+      }
+      document.getElementById('closeKakaoBanner').addEventListener('click', () => {
+        document.getElementById('kakaoBanner').classList.add('hidden');
+      });
+
+      // 라이트박스 이벤트
+      document.getElementById('previewAccBtn').addEventListener('click', () => {
+        openLightbox(state.accDataUrl, '합격통지서 확대 확인');
+      });
+      document.getElementById('previewIdBtn').addEventListener('click', () => {
+        openLightbox(state.idDataUrl, '신분증 확대 확인');
+      });
+      document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
+      lightboxModal.addEventListener('click', (e) => {
+        if (e.target === lightboxModal) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !lightboxModal.classList.contains('hidden')) {
+          closeLightbox();
+        }
+      });
+
+      // Step 0 -> Step 1
+      document.getElementById('startBtn').addEventListener('click', () => goToStep(1));
+
+      // 이전 버튼 공통 바인딩
+      document.querySelectorAll('[data-prev]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          goToStep(Number(btn.getAttribute('data-prev')));
+        });
+      });
+
+      // Step 1: 전화번호 자동 하이픈
+      document.getElementById('inputPhone').addEventListener('input', (e) => {
+        e.target.value = formatPhoneNumber(e.target.value);
+      });
+
+      // Step 1: 상세 안내 아코디언
+      document.getElementById('togglePrivacyDetail').addEventListener('click', () => {
+        document.getElementById('privacyDetailBox').classList.toggle('hidden');
+        document.getElementById('privacyArrow').classList.toggle('rotate-180');
+      });
+
+      // Step 1 -> Step 2 검증
+      document.getElementById('step1NextBtn').addEventListener('click', () => {
+        const nameVal = document.getElementById('inputName').value.trim();
+        const phoneVal = document.getElementById('inputPhone').value.trim();
+        const privacyOk = document.getElementById('privacyCheck').checked;
+
+        const errName = document.getElementById('errName');
+        const errPhone = document.getElementById('errPhone');
+        const errPrivacy = document.getElementById('errPrivacy');
+
+        errName.classList.add('hidden');
+        errPhone.classList.add('hidden');
+        errPrivacy.classList.add('hidden');
+
+        let valid = true;
+        if (nameVal.length < 2) {
+          errName.textContent = '이름을 2글자 이상 입력해 주십시오.';
+          errName.classList.remove('hidden');
+          valid = false;
+        }
+        if (!/^010-\d{4}-\d{4}$/.test(phoneVal)) {
+          errPhone.textContent = '올바른 연락처 11자리(010-0000-0000)를 입력해 주십시오.';
+          errPhone.classList.remove('hidden');
+          valid = false;
+        }
+        if (!privacyOk) {
+          errPrivacy.textContent = '개인정보 수집 및 이용에 동의해 주시기 바랍니다.';
+          errPrivacy.classList.remove('hidden');
+          valid = false;
+        }
+
+        if (!valid) return;
+
+        state.name = nameVal;
+        state.phone = phoneVal;
+        goToStep(2);
+      });
+
+      // Step 2 -> Step 3
+      document.getElementById('step2NextBtn').addEventListener('click', () => {
+        if (!accStudio.validate()) return;
+        state.accDataUrl = accStudio.exportJPEG();
+        goToStep(3);
+      });
+
+      // Step 3 -> Step 4
+      document.getElementById('step3NextBtn').addEventListener('click', () => {
+        if (!idStudio.validate()) return;
+        state.idDataUrl = idStudio.exportJPEG();
+
+        document.getElementById('reviewName').textContent = state.name;
+        document.getElementById('reviewPhone').textContent = state.phone;
+        document.getElementById('reviewAccImg').src = state.accDataUrl;
+        document.getElementById('reviewIdImg').src = state.idDataUrl;
+        document.getElementById('finalSafetyCheck').checked = false;
+        document.getElementById('errSubmit').classList.add('hidden');
+
+        goToStep(4);
+      });
+
+      // Step 4 -> 제출 처리
+      document.getElementById('submitBtn').addEventListener('click', async () => {
+        const errSubmit = document.getElementById('errSubmit');
+        errSubmit.classList.add('hidden');
+
+        if (!document.getElementById('finalSafetyCheck').checked) {
+          errSubmit.textContent = '수험번호, 주민등록번호 뒷자리, 주소가 모두 가려졌는지 확인 후 체크해 주시기 바랍니다.';
+          errSubmit.classList.remove('hidden');
+          return;
+        }
+
+        const submitBtn = document.getElementById('submitBtn');
+        const submitBtnText = document.getElementById('submitBtnText');
+        const submitSpinner = document.getElementById('submitSpinner');
+        const prevBtn = document.getElementById('step4PrevBtn');
+
+        submitBtn.disabled = true;
+        prevBtn.disabled = true;
+        submitBtnText.textContent = '제출 중입니다...';
+        submitSpinner.classList.remove('hidden');
+
+        const payload = {
+          name: state.name,
+          phone: state.phone,
+          noticeImage: state.accDataUrl,
+          idImage: state.idDataUrl,
+          agreed: true
+        };
+
+        try {
+          if (CONFIG.TEST_MODE) {
+            await new Promise((resolve) => setTimeout(resolve, 900));
+          } else {
+            if (!CONFIG.GAS_URL) {
+              throw new Error('구글 연동 주소(GAS_URL)가 설정되지 않았습니다.');
+            }
+            const res = await fetch(CONFIG.GAS_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(payload)
+            });
+            if (!res.ok) {
+              throw new Error('제출 중 서버 오류가 발생하였습니다. 잠시 후 다시 시도해 주시기 바랍니다.');
+            }
+            const result = await res.json();
+            if (!result.ok) {
+              throw new Error(result.error || '저장 중 오류가 발생하였습니다. 잠시 후 다시 시도해 주시기 바랍니다.');
+            }
+          }
+
+          document.getElementById('receiptCode').textContent = generateReceiptCode();
+          document.getElementById('receiptName').textContent = state.name;
+          document.getElementById('receiptTime').textContent = formatNow();
+          if (CONFIG.TEST_MODE) {
+            document.getElementById('testModeCompleteNote').classList.remove('hidden');
+          } else {
+            document.getElementById('testModeCompleteNote').classList.add('hidden');
+          }
+
+          goToStep(5);
+        } catch (err) {
+          errSubmit.textContent = err.message || '제출에 실패하였습니다. 네트워크 상태를 확인한 후 다시 시도해 주시기 바랍니다.';
+          errSubmit.classList.remove('hidden');
+        } finally {
+          submitBtn.disabled = false;
+          prevBtn.disabled = false;
+          submitBtnText.textContent = '인증 제출하기';
+          submitSpinner.classList.add('hidden');
+        }
+      });
+
+      // Step 5 -> 처음으로 돌아가기
+      document.getElementById('resetAllBtn').addEventListener('click', () => {
+        document.getElementById('inputName').value = '';
+        document.getElementById('inputPhone').value = '';
+        document.getElementById('privacyCheck').checked = false;
+        accStudio.reset();
+        idStudio.reset();
+        state.name = '';
+        state.phone = '';
+        state.accDataUrl = '';
+        state.idDataUrl = '';
+        goToStep(0);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
